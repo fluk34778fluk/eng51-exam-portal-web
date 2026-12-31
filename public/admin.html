@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Score Monitor — ENG51 Mock Exams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --brand: #0f766e;
+      --brand-hover: #115e59;
+      --brand-soft: #f0fdfa;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fcd34d;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --brand: #14b8a6;
+      --brand-hover: #2dd4bf;
+      --brand-soft: rgba(20, 184, 166, 0.15);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.12);
+      --success-border: #16a34a;
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: #dc2626;
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --warning-border: #d97706;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 20px -4px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: var(--brand);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 20px 60px 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .auth-box {
+      max-width: 440px;
+      margin: 48px auto;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .input, .select {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--brand);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 0.76rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .chip.ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .chip.warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .chip.err {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .msg-banner {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+
+    .msg-banner.show { display: block; }
+    .msg-banner.ok { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+    .msg-banner.err { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .msg-banner.warn { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="badge">ADMIN</span>
+        <div>
+          <h1>ระบบติดตามคะแนนและแจ้งเตือน ENG51</h1>
+          <p>ตรวจสอบผู้เข้าทำข้อสอบ คะแนนรายบุคคล และสถานะการแจ้งเตือน Google Apps Script</p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <a href="/" class="btn btn-secondary">← กลับหน้าข้อสอบ</a>
+        <button class="btn btn-secondary" id="theme-btn" type="button">🌓 ธีม</button>
+        <button class="btn btn-secondary" id="admin-logout-btn" type="button" style="display: none;">ล็อกเอาต์ผู้ดูแล</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Admin Key Gate -->
+    <section class="card auth-box" id="admin-login-card">
+      <h2 style="margin: 0 0 6px 0;">เข้าสู่ระบบผู้ดูแล</h2>
+      <p style="margin: 0 0 16px 0; font-size: 0.88rem; color: var(--text-secondary);">
+        กรอกรหัสผ่าน <code>ADMIN_KEY</code> (จากไฟล์ <code>.env</code>) เพื่อดูผลสอบทั้งหมดและทดสอบการส่งแจ้งเตือนเข้าอีเมล
+      </p>
+      <div class="msg-banner err" id="admin-login-err"></div>
+      <form id="admin-login-form">
+        <input
+          type="password"
+          id="admin-key-input"
+          class="input"
+          style="width: 100%; margin-bottom: 12px;"
+          placeholder="กรอก ADMIN_KEY"
+          required
+        />
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+          เข้าดูสรุปคะแนน
+        </button>
+      </form>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin-dashboard" style="display: none;">
+      <div class="msg-banner" id="admin-toast"></div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">จำนวนการส่งข้อสอบทั้งหมด</div>
+          <div class="stat-val" id="stat-total-sub">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">ผู้เข้าสอบ (อีเมลไม่ซ้ำ)</div>
+          <div class="stat-val" id="stat-unique">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">คะแนนเฉลี่ยรวม</div>
+          <div class="stat-val" id="stat-avg">0%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">การเชื่อมต่อ Google Apps Script</div>
+          <div class="stat-val" id="stat-gas" style="font-size: 1.05rem; margin-top: 10px;">-</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="text" id="filter-email" class="input" placeholder="ค้นหาอีเมล..." />
+            <select id="filter-course" class="select">
+              <option value="">ทุกวิชา</option>
+              <option value="0109">ENG51 0109</option>
+              <option value="0110">ENG51 0110</option>
+            </select>
+            <button class="btn btn-secondary" id="refresh-btn" type="button">↻ รีเฟรช</button>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn btn-secondary" id="test-gas-btn" type="button">📨 ทดสอบส่งแจ้งเตือน (GAS)</button>
+            <button class="btn btn-primary" id="export-csv-btn" type="button">⬇ ดาวน์โหลด CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>วัน-เวลา</th>
+                <th>อีเมลผู้สอบ</th>
+                <th>ชื่อ / รหัส</th>
+                <th>รายวิชา</th>
+                <th>คะแนน</th>
+                <th>เวลาที่ใช้</th>
+                <th>แจ้งเตือนอีเมล / Sheet</th>
+              </tr>
+            </thead>
+            <tbody id="submissions-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin: 0 0 12px 0; font-size: 1rem;">ประวัติการล็อกอินเข้าใช้งานล่าสุด</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>วัน-เวลา</th>
+                <th>อีเมล</th>
+                <th>ชื่อ / รหัส</th>
+                <th>IP</th>
+              </tr>
+            </thead>
+            <tbody id="logins-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    const ADMIN_KEY_STORAGE = "eng51_admin_key_v1";
+    const THEME_STORAGE_KEY = "eng51_theme_v1";
+    let adminKey = sessionStorage.getItem(ADMIN_KEY_STORAGE) || "";
+
+    document.documentElement.setAttribute("data-theme", localStorage.getItem(THEME_STORAGE_KEY) || "light");
+    document.getElementById("theme-btn").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch {}
+    });
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "-";
+      try {
+        return new Date(iso).toLocaleString("th-TH", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      } catch {
+        return iso;
+      }
+    }
+
+    function showToast(msg, kind = "ok") {
+      const el = document.getElementById("admin-toast");
+      el.className = `msg-banner show ${kind}`;
+      el.textContent = msg;
+    }
+
+    async function loadDashboard() {
+      const courseId = document.getElementById("filter-course").value;
+      const email = document.getElementById("filter-email").value.trim();
+      const qs = new URLSearchParams();
+      if (courseId) qs.set("courseId", courseId);
+      if (email) qs.set("email", email);
+
+      const res = await fetch(`/api/admin/overview?${qs.toString()}`, {
+        headers: { "x-admin-key": adminKey }
+      });
+
+      if (res.status === 401) {
+        sessionStorage.removeItem(ADMIN_KEY_STORAGE);
+        adminKey = "";
+        document.getElementById("admin-login-card").style.display = "block";
+        document.getElementById("admin-dashboard").style.display = "none";
+        document.getElementById("admin-logout-btn").style.display = "none";
+        const err = document.getElementById("admin-login-err");
+        err.textContent = "รหัส ADMIN_KEY ไม่ถูกต้อง";
+        err.classList.add("show");
+        return false;
+      }
+
+      if (!res.ok) {
+        const err = document.getElementById("admin-login-err");
+        err.textContent = `ไม่สามารถดึงข้อมูลได้ (HTTP ${res.status})`;
+        err.classList.add("show");
+        return false;
+      }
+
+      const data = await res.json();
+      document.getElementById("admin-login-card").style.display = "none";
+      document.getElementById("admin-dashboard").style.display = "block";
+      document.getElementById("admin-logout-btn").style.display = "inline-flex";
+
+      document.getElementById("stat-total-sub").textContent = data.stats.totalSubmissions;
+      document.getElementById("stat-unique").textContent = data.stats.uniqueExaminees;
+      document.getElementById("stat-avg").textContent = `${data.stats.averagePercentage}%`;
+
+      const gasEl = document.getElementById("stat-gas");
+      gasEl.innerHTML = data.gasConfigured
+        ? `<span class="chip ok">✓ ตั้งค่า GAS_WEBHOOK_URL แล้ว</span>`
+        : `<span class="chip warn">ยังไม่ตั้งค่า GAS_WEBHOOK_URL</span>`;
+
+      const subBody = document.getElementById("submissions-tbody");
+      if (!data.submissions.length) {
+        subBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:24px;">ยังไม่มีประวัติการส่งข้อสอบ</td></tr>`;
+      } else {
+        subBody.innerHTML = data.submissions
+          .map((s) => {
+            const pctCls = s.percentage >= 80 ? "ok" : s.percentage >= 60 ? "warn" : "err";
+            let notifyHtml = `<span class="chip warn">ยังไม่ตั้งค่า GAS</span>`;
+            if (s.notification?.status === "sent") {
+              notifyHtml = `<span class="chip ok">✓ ส่งเมล/ชีตแล้ว</span>`;
+            } else if (s.notification?.status === "failed") {
+              notifyHtml = `<span class="chip err" title="${escapeHtml(s.notification.message)}">✕ ล้มเหลว</span>
+                <button class="btn btn-secondary btn-sm retry-btn" data-id="${escapeHtml(s.id)}" type="button">ส่งซ้ำ</button>`;
+            }
+            return `
+              <tr>
+                <td>${escapeHtml(formatDate(s.submittedAt))}</td>
+                <td><strong>${escapeHtml(s.email)}</strong></td>
+                <td>${escapeHtml(s.studentName || "-")}</td>
+                <td>${escapeHtml(s.courseCode)}</td>
+                <td><span class="chip ${pctCls}">${s.correct}/${s.total} (${s.percentage}%)</span></td>
+                <td>${escapeHtml(s.elapsedFormatted)}</td>
+                <td>${notifyHtml}</td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        subBody.querySelectorAll(".retry-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            btn.disabled = true;
+            const r = await fetch("/api/admin/retry-notify", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "x-admin-key": adminKey
+              },
+              body: JSON.stringify({ id: btn.dataset.id })
+            });
+            const rData = await r.json();
+            if (rData.notification?.sent) {
+              showToast(rData.notification.message, "ok");
+            } else {
+              showToast(rData.notification?.message || "ส่งซ้ำไม่สำเร็จ", "err");
+            }
+            await loadDashboard();
+          });
+        });
+      }
+
+      const loginBody = document.getElementById("logins-tbody");
+      if (!data.logins.length) {
+        loginBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">ยังไม่มีประวัติการล็อกอิน</td></tr>`;
+      } else {
+        loginBody.innerHTML = data.logins
+          .map(
+            (l) => `
+          <tr>
+            <td>${escapeHtml(formatDate(l.loggedInAt))}</td>
+            <td><strong>${escapeHtml(l.email)}</strong></td>
+            <td>${escapeHtml(l.studentName || "-")}</td>
+            <td>${escapeHtml(l.ip || "-")}</td>
+          </tr>
+        `
+          )
+          .join("");
+      }
+
+      return true;
+    }
+
+    document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      document.getElementById("admin-login-err").classList.remove("show");
+      adminKey = document.getElementById("admin-key-input").value.trim();
+      const ok = await loadDashboard();
+      if (ok) {
+        sessionStorage.setItem(ADMIN_KEY_STORAGE, adminKey);
+      }
+    });
+
+    document.getElementById("admin-logout-btn").addEventListener("click", () => {
+      sessionStorage.removeItem(ADMIN_KEY_STORAGE);
+      adminKey = "";
+      document.getElementById("admin-key-input").value = "";
+      document.getElementById("admin-login-card").style.display = "block";
+      document.getElementById("admin-dashboard").style.display = "none";
+      document.getElementById("admin-logout-btn").style.display = "none";
+    });
+
+    document.getElementById("refresh-btn").addEventListener("click", loadDashboard);
+    document.getElementById("filter-course").addEventListener("change", loadDashboard);
+    document.getElementById("filter-email").addEventListener("input", () => {
+      clearTimeout(window.__emailFilterTimer);
+      window.__emailFilterTimer = setTimeout(loadDashboard, 250);
+    });
+
+    document.getElementById("test-gas-btn").addEventListener("click", async () => {
+      const btn = document.getElementById("test-gas-btn");
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/admin/test-gas", {
+          method: "POST",
+          headers: { "x-admin-key": adminKey }
+        });
+        const data = await res.json();
+        if (data.result?.sent) {
+          showToast(data.result.message, "ok");
+        } else {
+          showToast(data.result?.message || "ทดสอบไม่สำเร็จ", data.result?.status === "not_configured" ? "warn" : "err");
+        }
+      } catch {
+        showToast("เกิดข้อผิดพลาดระหว่างทดสอบ Webhook", "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("export-csv-btn").addEventListener("click", async () => {
+      const res = await fetch("/api/admin/export.csv", {
+        headers: { "x-admin-key": adminKey }
+      });
+      if (!res.ok) return;
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "eng51-submissions.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    if (adminKey) {
+      loadDashboard();
+    }
+  </script>
+</body>
+</html>

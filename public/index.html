@@ -1,0 +1,3016 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light" data-course="hub" data-auth="guest">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="คลังข้อสอบจำลองแคลคูลัส ENG51 0109 และ ENG51 0110 พร้อมโหมด CBT จับเวลา เฉลยละเอียด และระบบบันทึกผลสอบด้วยอีเมล" />
+  <title>ENG51 Calculus Mock Exams — 0109 &amp; 0110</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --brand: #0f766e;
+      --brand-hover: #115e59;
+      --brand-soft: #f0fdfa;
+      --brand-border: #5eead4;
+      --brand-grad: linear-gradient(135deg, #115e59, #0d9488);
+
+      --blue: #1e40af;
+      --blue-hover: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #93c5fd;
+      --blue-grad: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+
+      --teal: #0f766e;
+      --teal-hover: #115e59;
+      --teal-soft: #f0fdfa;
+      --teal-border: #5eead4;
+      --teal-grad: linear-gradient(135deg, #115e59, #0d9488);
+
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fcd34d;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 30px -6px rgba(15, 23, 42, 0.12);
+      --radius-md: 10px;
+      --radius-lg: 16px;
+    }
+
+    [data-course="0109"] {
+      --brand: var(--blue);
+      --brand-hover: var(--blue-hover);
+      --brand-soft: var(--blue-soft);
+      --brand-border: var(--blue-border);
+      --brand-grad: var(--blue-grad);
+    }
+
+    [data-course="0110"] {
+      --brand: var(--teal);
+      --brand-hover: var(--teal-hover);
+      --brand-soft: var(--teal-soft);
+      --brand-border: var(--teal-border);
+      --brand-grad: var(--teal-grad);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-hover: #1f2937;
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+
+      --blue: #3b82f6;
+      --blue-hover: #60a5fa;
+      --blue-soft: rgba(59, 130, 246, 0.15);
+      --blue-border: #2563eb;
+
+      --teal: #14b8a6;
+      --teal-hover: #2dd4bf;
+      --teal-soft: rgba(20, 184, 166, 0.15);
+      --teal-border: #0d9488;
+
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.12);
+      --success-border: #16a34a;
+
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: #dc2626;
+
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --warning-border: #d97706;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 20px -4px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 14px 30px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="dark"][data-course="hub"] {
+      --brand: var(--teal);
+      --brand-hover: var(--teal-hover);
+      --brand-soft: var(--teal-soft);
+      --brand-border: var(--teal-border);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Mathematical Typography */
+    .math {
+      font-family: "STIX Two Text", "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.14em;
+      letter-spacing: 0.015em;
+    }
+
+    .math-stage {
+      font-size: 1.38em;
+      margin: 14px 0 18px 0;
+      padding: 14px 18px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      max-width: 100%;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.86em;
+      line-height: 1.18;
+    }
+
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 5px 2px 5px;
+    }
+
+    .frac > span:last-child {
+      padding: 2px 5px 0 5px;
+    }
+
+    .int-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    .int-sym {
+      font-size: 1.5em;
+      line-height: 1;
+    }
+
+    .int-limits {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.62em;
+      line-height: 1.15;
+      margin-left: 2px;
+      height: 1.9em;
+    }
+
+    .int-sub {
+      font-size: 0.68em;
+      align-self: flex-end;
+      margin-left: 1px;
+      margin-bottom: -2px;
+    }
+
+    sup, sub {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+
+    /* Top App Bar */
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 11px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .course-code {
+      background: var(--brand-grad);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 11px;
+      border-radius: 9px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .brand-title p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-main);
+    }
+
+    .nav-tab.active {
+      background: var(--bg-surface);
+      color: var(--brand);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 4px 6px 4px 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .user-email-text {
+      max-width: 190px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .logout-mini-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .logout-mini-btn:hover {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--brand);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* LOGIN GATE VIEW */
+    #login-view {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px 48px 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .login-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+      margin-bottom: 12px;
+    }
+
+    .login-card h2 {
+      margin: 0 0 6px 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .login-sub {
+      margin: 0 0 20px 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .form-field {
+      margin-bottom: 15px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .text-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--brand);
+      background: var(--bg-surface);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+
+    .field-hint {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .alert-box {
+      display: none;
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    .alert-box.error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .alert-box.warning {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .alert-box.success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .login-features {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* HUB VIEW */
+    #hub-view {
+      display: none;
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 20px 56px 20px;
+      flex: 1;
+    }
+
+    .hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-copy h2 {
+      margin: 0 0 6px 0;
+      font-size: 1.32rem;
+      font-weight: 700;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      max-width: 610px;
+    }
+
+    .share-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      color: var(--teal);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .share-pill:hover {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 740px) {
+      .exam-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .exam-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .exam-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .exam-card.card-blue:hover {
+      border-color: var(--blue-border);
+    }
+
+    .exam-card.card-teal:hover {
+      border-color: var(--teal-border);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .code-tag {
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      border-radius: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .code-tag.blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+    }
+
+    .code-tag.teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+
+    .status-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .status-chip.progress {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .status-chip.done {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .exam-title {
+      margin: 0 0 8px 0;
+      font-size: 1.24rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .exam-desc {
+      margin: 0 0 16px 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .topic-list {
+      list-style: none;
+      padding: 12px 14px;
+      margin: 0 0 20px 0;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .topic-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meta-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .start-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 18px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .start-btn.blue {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .start-btn.blue:hover {
+      background: #1e40af;
+    }
+
+    .start-btn.teal {
+      background: #0f766e;
+      color: #ffffff;
+    }
+
+    .start-btn.teal:hover {
+      background: #115e59;
+    }
+
+    .features-bar {
+      margin-top: 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .feat-item strong {
+      display: block;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    /* EXAM WORKSPACE VIEW */
+    #exam-view {
+      display: none;
+      max-width: 1240px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 20px 60px 20px;
+      grid-template-columns: 1fr 330px;
+      gap: 22px;
+      align-items: start;
+      flex: 1;
+    }
+
+    @media (max-width: 960px) {
+      #exam-view {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--brand-border);
+      color: var(--text-main);
+    }
+
+    .pill.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Result Dashboard */
+    #result-dashboard {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .dash-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .score-ring {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      flex-shrink: 0;
+    }
+
+    .score-ring svg {
+      transform: rotate(-90deg);
+      width: 104px;
+      height: 104px;
+    }
+
+    .score-ring-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-ring-pct {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--brand);
+    }
+
+    .score-ring-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .dash-summary {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .dash-summary h2 {
+      margin: 0 0 4px 0;
+      font-size: 1.25rem;
+    }
+
+    .dash-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .dash-meta span strong {
+      color: var(--text-main);
+    }
+
+    .notify-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .notify-pill.sent {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .notify-pill.warn {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .mastery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .mastery-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+    }
+
+    .mastery-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .mastery-bar {
+      height: 6px;
+      background: var(--border-strong);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mastery-fill {
+      height: 100%;
+      background: var(--brand);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .q-card.is-flagged {
+      border-left: 4px solid var(--warning);
+    }
+
+    .q-card.status-correct {
+      border-color: var(--success-border);
+    }
+
+    .q-card.status-wrong {
+      border-color: var(--danger-border);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .q-badge-num {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 4px 11px;
+      border-radius: 7px;
+    }
+
+    .q-topic-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .flag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .flag-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .flag-btn.flagged {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .q-body {
+      font-size: 1.04rem;
+      margin-bottom: 16px;
+    }
+
+    /* Choices */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .choice-item:hover {
+      border-color: var(--brand-border);
+      background: var(--bg-subtle);
+    }
+
+    .is-locked .choice-item {
+      cursor: default;
+    }
+
+    .is-locked .choice-item:hover {
+      border-color: var(--border);
+      background: var(--bg-surface);
+    }
+
+    .is-locked .choice-item.selected:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .choice-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .choice-radio {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .choice-item.selected {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .choice-item.selected .choice-radio {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    .choice-item.correct-ans {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+    }
+
+    .choice-item.correct-ans .choice-radio {
+      background: var(--success) !important;
+      border-color: var(--success) !important;
+      color: #ffffff !important;
+    }
+
+    .choice-item.wrong-ans {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+    }
+
+    .choice-item.wrong-ans .choice-radio {
+      background: var(--danger) !important;
+      border-color: var(--danger) !important;
+      color: #ffffff !important;
+    }
+
+    .kbd-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: monospace;
+    }
+
+    /* Step-by-Step Solution */
+    .solution-box {
+      display: none;
+      margin-top: 16px;
+      padding: 15px 18px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--success);
+      border-radius: 8px;
+      font-size: 0.93rem;
+    }
+
+    .solution-box.open {
+      display: block;
+    }
+
+    .sol-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+
+    .sol-badge {
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .sol-status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .sol-status.ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .sol-status.err {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .sol-status.skip {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    .sol-step {
+      margin: 4px 0;
+      color: var(--text-secondary);
+    }
+
+    .sol-step strong {
+      color: var(--text-main);
+    }
+
+    /* Single Question Navigation Footer */
+    .cbt-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      gap: 10px;
+    }
+
+    /* Right Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .side-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .side-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 0 0 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Timer */
+    .timer-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+
+    .clock-digits {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
+    }
+
+    .clock-digits.warn {
+      color: var(--danger);
+    }
+
+    /* Matrix Grid */
+    .matrix-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .leg-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .m-cell {
+      position: relative;
+      height: 36px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .m-cell:hover {
+      border-color: var(--brand);
+    }
+
+    .m-cell.answered {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    .m-cell.active-q {
+      box-shadow: 0 0 0 2.5px var(--brand-border);
+    }
+
+    .m-cell.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    .m-cell.res-ok {
+      background: var(--success) !important;
+      border-color: var(--success) !important;
+      color: #ffffff !important;
+    }
+
+    .m-cell.res-err {
+      background: var(--danger) !important;
+      border-color: var(--danger) !important;
+      color: #ffffff !important;
+    }
+
+    /* Toggle Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 0.86rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .switch-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .switch {
+      position: relative;
+      width: 38px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: var(--border-strong);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 15px;
+      width: 15px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    input:checked + .slider {
+      background-color: var(--brand);
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(17px);
+    }
+
+    input:disabled + .slider {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-hover);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 430px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.15rem;
+    }
+
+    .modal-card p {
+      margin: 0 0 20px 0;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    footer a {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Print */
+    @media print {
+      :root, [data-theme="dark"] {
+        --bg-app: #ffffff !important;
+        --bg-surface: #ffffff !important;
+        --bg-subtle: #f8fafc !important;
+        --bg-hover: #f1f5f9 !important;
+        --text-main: #000000 !important;
+        --text-secondary: #1e293b !important;
+        --text-muted: #475569 !important;
+        --border: #cbd5e1 !important;
+        --border-strong: #94a3b8 !important;
+        --success: #15803d !important;
+        --success-bg: #f0fdf4 !important;
+        --success-border: #86efac !important;
+        --danger: #b91c1c !important;
+        --danger-bg: #fef2f2 !important;
+        --danger-border: #fca5a5 !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .topbar, .sidebar, .filter-bar, .cbt-nav, .flag-btn, .kbd-hint, footer, #login-view, #time-up-banner, .notify-pill, .share-pill {
+        display: none !important;
+      }
+
+      [data-auth="guest"] #hub-view,
+      [data-auth="guest"] #exam-view,
+      [data-course="hub"] #exam-view,
+      [data-course="0109"] #hub-view,
+      [data-course="0110"] #hub-view {
+        display: none !important;
+      }
+
+      [data-auth="user"][data-course="0109"] #exam-view,
+      [data-auth="user"][data-course="0110"] #exam-view {
+        display: block !important;
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+
+      .q-card, .hero, .exam-card, #result-dashboard {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 12px;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-block" id="brand-home-trigger" title="กลับหน้าเมนูเลือกวิชา">
+        <div class="course-code" id="top-badge">∫</div>
+        <div class="brand-title">
+          <h1 id="top-heading">คลังข้อสอบจำลอง (Mock Exams)</h1>
+          <p id="top-sub">รายวิชา ENG51 0109 &amp; ENG51 0110 • รวมครบ 60 ข้อ</p>
+        </div>
+      </div>
+
+      <!-- Course Switcher Tabs (Only visible after login) -->
+      <div class="nav-tabs" id="nav-tabs" style="display: none;" role="tablist" aria-label="เลือกชุดข้อสอบ">
+        <button class="nav-tab active" data-nav="hub">🏠 หน้าหลัก</button>
+        <button class="nav-tab" data-nav="0109">ENG51 0109</button>
+        <button class="nav-tab" data-nav="0110">ENG51 0110</button>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="user-pill" id="user-pill" style="display: none;">
+          <span>📧</span>
+          <span class="user-email-text" id="user-email-display"></span>
+          <button class="logout-mini-btn" id="logout-btn" type="button">ออกจากระบบ</button>
+        </div>
+        <div class="segmented" id="exam-only-mode" style="display: none;" role="group" aria-label="รูปแบบการแสดงข้อสอบ">
+          <button class="seg-btn active" id="mode-scroll-btn" type="button">ทุกข้อ</button>
+          <button class="seg-btn" id="mode-cbt-btn" type="button">ทีละข้อ (CBT)</button>
+        </div>
+        <button class="icon-btn" id="theme-btn" type="button" title="สลับโหมดสว่าง/มืด">🌓 ธีม</button>
+        <button class="icon-btn" id="exam-only-print" type="button" style="display: none;" onclick="window.print()" title="พิมพ์เอกสารหรือบันทึกเป็น PDF">🖨️ พิมพ์ / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 0: EMAIL LOGIN GATE -->
+  <section id="login-view">
+    <div class="login-card">
+      <div class="login-badge">🔒 ยืนยันอีเมลก่อนเข้าทำข้อสอบ</div>
+      <h2>เข้าสู่ระบบคลังข้อสอบ ENG51</h2>
+      <p class="login-sub">
+        กรุณากรอกอีเมลของคุณเพื่อปลดล็อกชุดข้อสอบ ENG51 0109 และ ENG51 0110
+        ระบบจะบันทึกคะแนนและรายงานผลสอบของอีเมลนี้ให้อัตโนมัติเมื่อส่งข้อสอบ
+      </p>
+
+      <div class="alert-box warning" id="file-protocol-warn">
+        ⚠️ คุณกำลังเปิดไฟล์ HTML โดยตรง (<code>file://</code>) ระบบล็อกอินและแจ้งเตือนผลสอบต้องเปิดผ่านเซิร์ฟเวอร์ Node.js (<code>npm start</code> แล้วเข้าที่ <code>http://localhost:3000</code>)
+      </div>
+
+      <div class="alert-box error" id="login-error-box" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-field">
+          <label for="login-email">อีเมลผู้เข้าสอบ <span style="color: var(--danger);">*</span></label>
+          <input
+            type="email"
+            id="login-email"
+            class="text-input"
+            placeholder="student@example.com"
+            autocomplete="email"
+            required
+          />
+          <div class="field-hint" id="login-domain-hint"></div>
+        </div>
+
+        <div class="form-field">
+          <label for="login-name">ชื่อ-นามสกุล หรือ รหัสนักศึกษา (ไม่บังคับ)</label>
+          <input
+            type="text"
+            id="login-name"
+            class="text-input"
+            placeholder="เช่น สมชาย ใจดี / B66xxxxx"
+            autocomplete="name"
+            maxlength="120"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn" style="padding: 12px 16px; font-size: 0.96rem;">
+          เข้าสู่ระบบทำข้อสอบ →
+        </button>
+      </form>
+
+      <div class="login-features">
+        <span>✓ แยกบันทึกคำตอบและเวลาทำข้อสอบตามอีเมลที่ล็อกอิน</span>
+        <span>✓ ตรวจคะแนนที่เซิร์ฟเวอร์และแจ้งเตือนผลสอบทันทีเมื่อกดส่ง</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 1: PORTAL HUB -->
+  <main id="hub-view">
+    <section class="hero">
+      <div class="hero-copy">
+        <h2>เลือกชุดข้อสอบที่ต้องการฝึกทำ</h2>
+        <p>
+          รวมข้อสอบจำลองทั้ง <strong>ENG51 0109 (30 ข้อ)</strong> และ <strong>ENG51 0110 (30 ข้อ)</strong>
+          สลับทำได้ทันที รองรับโหมด CBT จับเวลา 45 นาที เฉลยละเอียดทีละขั้นตอน และบันทึกคะแนนแยกตามอีเมลของคุณ
+        </p>
+      </div>
+      <button class="share-pill" id="copy-link-btn" type="button">🔗 คัดลอกลิงก์หน้านี้ส่งให้เพื่อน</button>
+    </section>
+
+    <section class="exam-grid">
+      <!-- Card 1: ENG51 0109 -->
+      <article class="exam-card card-blue">
+        <div>
+          <div class="card-top">
+            <span class="code-tag blue">ENG51 0109</span>
+            <span class="status-chip" id="hub-status-0109">พร้อมทำข้อสอบ</span>
+          </div>
+          <h3 class="exam-title">Basic Integration</h3>
+          <p class="exam-desc">
+            แบบทดสอบพื้นฐานการหาปริพันธ์ ปริพันธ์ไม่จำกัดเขต ปริพันธ์จำกัดเขต และการประยุกต์พื้นที่ใต้กราฟ
+          </p>
+          <ul class="topic-list">
+            <li><span style="color: var(--blue); font-weight: 700;">•</span> <span>สูตรพื้นฐานการอินทิเกรตและค่าคงตัว <span class="math">+ C</span> (ข้อ 1–14)</span></li>
+            <li><span style="color: var(--blue); font-weight: 700;">•</span> <span>เทคนิคการแทนค่าตัวแปร <span class="math">u</span>-Substitution (ข้อ 15–18)</span></li>
+            <li><span style="color: var(--blue); font-weight: 700;">•</span> <span>ปริพันธ์จำกัดเขต พื้นที่ใต้/ระหว่างกราฟ และแนวผสม (ข้อ 19–30)</span></li>
+          </ul>
+        </div>
+
+        <div class="card-footer">
+          <div class="meta-strip">
+            <span>📝 ปรนัย 30 ข้อ (5 ตัวเลือก)</span>
+            <span>⏱️ เวลาแนะนำ 45 นาที</span>
+          </div>
+          <button class="start-btn blue" data-open-course="0109" type="button">
+            เข้าทำข้อสอบ ENG51 0109 →
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 2: ENG51 0110 -->
+      <article class="exam-card card-teal">
+        <div>
+          <div class="card-top">
+            <span class="code-tag teal">ENG51 0110</span>
+            <span class="status-chip" id="hub-status-0110">พร้อมทำข้อสอบ</span>
+          </div>
+          <h3 class="exam-title">Integrals (Techniques &amp; Multiple)</h3>
+          <p class="exam-desc">
+            แบบทดสอบเทคนิคการอินทิเกรตขั้นสูงและการอินทิเกรตหลายชั้น อิงแนวข้อสอบจริงครบ 3 พาร์ท
+          </p>
+          <ul class="topic-list">
+            <li><span style="color: var(--teal); font-weight: 700;">•</span> <span>Part A: Integration by Parts, Tabular &amp; LIATE (ข้อ 1–10)</span></li>
+            <li><span style="color: var(--teal); font-weight: 700;">•</span> <span>Part B: Partial Fraction &amp; Trig Substitution (ข้อ 11–20)</span></li>
+            <li><span style="color: var(--teal); font-weight: 700;">•</span> <span>Part C: Double / Triple Integrals &amp; Cylindrical (ข้อ 21–30)</span></li>
+          </ul>
+        </div>
+
+        <div class="card-footer">
+          <div class="meta-strip">
+            <span>📝 ปรนัย 30 ข้อ (5 ตัวเลือก)</span>
+            <span>⏱️ เวลาแนะนำ 45 นาที</span>
+          </div>
+          <button class="start-btn teal" data-open-course="0110" type="button">
+            เข้าทำข้อสอบ ENG51 0110 →
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <section class="features-bar">
+      <div class="feat-item">
+        <strong>⚡ โหมดติวเฉลยทันที</strong>
+        <span>เปิดดูสูตรและวิธีทำทันทีหลังเลือกคำตอบในแต่ละข้อ</span>
+      </div>
+      <div class="feat-item">
+        <strong>⚑ ปักธงทบทวน &amp; กรองข้อผิด</strong>
+        <span>กดปักธงข้อที่ยังไม่มั่นใจเพื่อกลับมาทวนก่อนส่ง</span>
+      </div>
+      <div class="feat-item">
+        <strong>📨 บันทึกและแจ้งผลอัตโนมัติ</strong>
+        <span>ตรวจคะแนนที่เซิร์ฟเวอร์และแจ้งผลของอีเมลผู้สอบทันที</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: EXAM WORKSPACE -->
+  <div id="exam-view">
+    <main>
+      <!-- Time-Up Warning Banner -->
+      <div class="alert-box warning" id="time-up-banner" role="alert">
+        ⏰ <strong>หมดเวลาทำข้อสอบแล้ว (00:00)</strong> — ระบบหยุดนาฬิกาไว้ให้แล้ว กรุณากดปุ่ม <strong>"ส่งข้อสอบและตรวจคะแนน"</strong> เพื่อส่งคำตอบของคุณ
+      </div>
+
+      <!-- Submit Error Banner -->
+      <div class="alert-box error" id="submit-error-banner" role="alert"></div>
+
+      <!-- Executive Score Dashboard (Shown after grading) -->
+      <section id="result-dashboard" aria-live="polite">
+        <div class="dash-top">
+          <div class="score-ring">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="var(--border-strong)" stroke-width="10"></circle>
+              <circle id="ring-progress" cx="50" cy="50" r="42" fill="none" stroke="var(--brand)" stroke-width="10"
+                stroke-dasharray="263.89" stroke-dashoffset="263.89" stroke-linecap="round"></circle>
+            </svg>
+            <div class="score-ring-text">
+              <span class="score-ring-pct" id="dash-pct">0%</span>
+              <span class="score-ring-sub" id="dash-frac">0/30</span>
+            </div>
+          </div>
+          <div class="dash-summary">
+            <h2 id="dash-verdict">ผลการประเมิน</h2>
+            <p id="dash-advice" style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;"></p>
+            <div class="dash-meta">
+              <span>ตอบถูก: <strong id="dash-correct" style="color: var(--success);">0</strong> ข้อ</span>
+              <span>ตอบผิด: <strong id="dash-wrong" style="color: var(--danger);">0</strong> ข้อ</span>
+              <span>ไม่ได้ตอบ: <strong id="dash-skip">0</strong> ข้อ</span>
+              <span>เวลาที่ใช้: <strong id="dash-time">00:00</strong></span>
+            </div>
+            <div class="notify-pill" id="dash-notify-pill" style="display: none;"></div>
+          </div>
+        </div>
+        <div class="mastery-grid" id="mastery-grid"></div>
+      </section>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="pill-group" id="topic-pills"></div>
+        <div class="pill-group" id="status-pills">
+          <button class="pill" id="pill-wrong" data-filter="wrong" type="button" style="display: none;">เฉพาะข้อที่ผิด</button>
+          <button class="pill" id="pill-flagged" data-filter="flagged" type="button">ที่ปักธงไว้</button>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="exam-stage"></div>
+    </main>
+
+    <!-- Right Sticky Command Sidebar -->
+    <aside class="sidebar">
+      <!-- Timer Card -->
+      <div class="side-card">
+        <div class="side-title">
+          <span>เวลาทำข้อสอบ (45 นาที)</span>
+          <span id="timer-status-badge" style="color: var(--success); font-size: 0.75rem;">● กำลังเดิน</span>
+        </div>
+        <div class="timer-display">
+          <span class="clock-digits" id="clock-display">45:00</span>
+          <div style="display: flex; gap: 6px;">
+            <button class="icon-btn" id="timer-toggle-btn" type="button">พักเวลา</button>
+            <button class="icon-btn" id="timer-reset-btn" type="button" title="รีเซ็ตเวลา">↺</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Digital Answer Sheet Matrix -->
+      <div class="side-card">
+        <div class="side-title">
+          <span>กระดาษคำตอบ (1–30)</span>
+          <span id="answered-counter" style="color: var(--brand);">0 / 30</span>
+        </div>
+        <div class="matrix-legend">
+          <span class="leg-item"><i class="leg-dot" style="background: var(--brand); border-color: var(--brand);"></i>ตอบแล้ว</span>
+          <span class="leg-item"><i class="leg-dot" style="background: var(--bg-surface);"></i>ยังไม่ตอบ</span>
+          <span class="leg-item"><i class="leg-dot" style="background: #f59e0b; border-color: #f59e0b; border-radius: 50%;"></i>ปักธง</span>
+        </div>
+        <div class="matrix-grid" id="matrix-grid"></div>
+      </div>
+
+      <!-- Study & Exam Settings -->
+      <div class="side-card">
+        <div class="side-title"><span>ตัวช่วยการฝึกทำข้อสอบ</span></div>
+
+        <div class="switch-row">
+          <div>
+            <div style="font-weight: 600;">โหมดติว (เฉลยทันทีที่เลือก)</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted);">แสดงวิธีทำทันทีหลังคลิกคำตอบ</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="instant-mode-toggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <div style="font-weight: 600;">แสดงเฉลยทั้งหมด</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted);">เปิดดูเฉลยและวิธีทำทุกข้อ</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="show-all-toggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+          <button class="btn btn-primary btn-block" id="submit-exam-btn" type="button">ส่งข้อสอบและตรวจคะแนน</button>
+          <button class="btn btn-secondary btn-block" id="reset-exam-btn" type="button">ล้างคำตอบและทำรอบใหม่</button>
+          <button class="btn btn-secondary btn-block" id="back-hub-btn" type="button">← กลับหน้าเมนูเลือกวิชา</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title">ยืนยันการทำรายการ</h3>
+      <p id="modal-desc"></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modal-cancel" type="button">ยกเลิก</button>
+        <button class="btn btn-primary" id="modal-confirm" type="button">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    ENG51 Calculus Mock Test Portal • รวมข้อสอบ ENG51 0109 &amp; ENG51 0110 (60 ข้อ) •
+    <a href="/admin">หน้าสำหรับผู้สอน (ดูผลสอบ)</a>
+  </footer>
+
+  <script>
+    "use strict";
+
+    const THEME_STORAGE_KEY = "eng51_theme_v1";
+    const COPY_LINK_DEFAULT = "🔗 คัดลอกลิงก์หน้านี้ส่งให้เพื่อน";
+    let EXAM_DURATION_SEC = 45 * 60;
+    let COURSES = {};
+    let currentUser = null;
+    let isSubmitting = false;
+    let isPrintingAll = false;
+    let copyTimer = null;
+    let serverBestScores = {};
+
+    function defaultCourseState() {
+      return {
+        answers: {},
+        flags: {},
+        graded: false,
+        viewMode: "scroll",
+        currentIndex: 0,
+        filter: "all",
+        instantMode: false,
+        showAllKey: false,
+        remainingSec: EXAM_DURATION_SEC,
+        timerPaused: false,
+        timeUpAlerted: false,
+        serverResult: null,
+        notification: null
+      };
+    }
+
+    let appState = {
+      activeView: "hub",
+      theme: localStorage.getItem(THEME_STORAGE_KEY) || "light",
+      courses: {
+        "0109": defaultCourseState(),
+        "0110": defaultCourseState()
+      }
+    };
+
+    document.documentElement.setAttribute("data-theme", appState.theme);
+
+    function getStorageKey() {
+      return currentUser ? `eng51_portal_v2:${currentUser.email}` : null;
+    }
+
+    function loadUserStorage() {
+      appState.courses = {
+        "0109": defaultCourseState(),
+        "0110": defaultCourseState()
+      };
+      const key = getStorageKey();
+      if (!key) return;
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (saved && typeof saved === "object") {
+          for (const cid of ["0109", "0110"]) {
+            if (saved.courses?.[cid]) {
+              const merged = { ...defaultCourseState(), ...saved.courses[cid] };
+              if (!merged.answers || typeof merged.answers !== "object") merged.answers = {};
+              if (!merged.flags || typeof merged.flags !== "object") merged.flags = {};
+              if (typeof merged.remainingSec !== "number" || Number.isNaN(merged.remainingSec)) {
+                merged.remainingSec = EXAM_DURATION_SEC;
+              }
+              appState.courses[cid] = merged;
+            }
+          }
+        }
+      } catch {}
+    }
+
+    function saveApp() {
+      const key = getStorageKey();
+      if (!key) return;
+      try {
+        localStorage.setItem(key, JSON.stringify({ courses: appState.courses }));
+      } catch {}
+    }
+
+    function getCourseObj() {
+      return COURSES[appState.activeView];
+    }
+
+    function getCourseState() {
+      return appState.courses[appState.activeView];
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mins = String(Math.floor(s / 60)).padStart(2, "0");
+      const secs = String(s % 60).padStart(2, "0");
+      return `${mins}:${secs}`;
+    }
+
+    // Auth / Login UI
+    function setAuthView(authenticated) {
+      document.documentElement.setAttribute("data-auth", authenticated ? "user" : "guest");
+      document.getElementById("login-view").style.display = authenticated ? "none" : "flex";
+      document.getElementById("nav-tabs").style.display = authenticated ? "inline-flex" : "none";
+      document.getElementById("user-pill").style.display = authenticated ? "inline-flex" : "none";
+
+      if (authenticated && currentUser) {
+        document.getElementById("user-email-display").textContent = currentUser.email;
+        document.getElementById("user-email-display").title = currentUser.studentName
+          ? `${currentUser.studentName} (${currentUser.email})`
+          : currentUser.email;
+      } else {
+        document.getElementById("hub-view").style.display = "none";
+        document.getElementById("exam-view").style.display = "none";
+        document.getElementById("exam-only-mode").style.display = "none";
+        document.getElementById("exam-only-print").style.display = "none";
+        document.documentElement.setAttribute("data-course", "hub");
+        document.getElementById("top-badge").textContent = "∫";
+        document.getElementById("top-heading").textContent = "คลังข้อสอบจำลอง (Mock Exams)";
+        document.getElementById("top-sub").textContent = "รายวิชา ENG51 0109 & ENG51 0110 • รวมครบ 60 ข้อ";
+      }
+    }
+
+    function showLoginError(msg) {
+      const box = document.getElementById("login-error-box");
+      if (!msg) {
+        box.textContent = "";
+        box.classList.remove("show");
+        return;
+      }
+      box.textContent = msg;
+      box.classList.add("show");
+    }
+
+    async function bootstrapSession() {
+      if (window.location.protocol === "file:") {
+        document.getElementById("file-protocol-warn").classList.add("show");
+      }
+
+      try {
+        const res = await fetch("/api/me", { credentials: "same-origin" });
+        const data = await res.json();
+
+        const hintEl = document.getElementById("login-domain-hint");
+        if (Array.isArray(data.allowedDomains) && data.allowedDomains.length > 0) {
+          hintEl.textContent = `รองรับเฉพาะอีเมลโดเมน: ${data.allowedDomains.map((d) => "@" + d).join(", ")}`;
+        } else {
+          hintEl.textContent = "ใช้อีเมลที่ติดต่อได้เพื่อบันทึกประวัติและรายงานคะแนนการสอบ";
+        }
+
+        if (data.authenticated && data.user) {
+          await onAuthenticated(data.user);
+        } else {
+          currentUser = null;
+          setAuthView(false);
+        }
+      } catch {
+        setAuthView(false);
+        if (window.location.protocol !== "file:") {
+          showLoginError("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาตรวจสอบว่าเซิร์ฟเวอร์กำลังทำงานอยู่");
+        }
+      }
+    }
+
+    async function onAuthenticated(user) {
+      currentUser = user;
+      const qRes = await fetch("/api/questions", { credentials: "same-origin" });
+      if (!qRes.ok) {
+        currentUser = null;
+        setAuthView(false);
+        return;
+      }
+      const qData = await qRes.json();
+      COURSES = qData.courses;
+      EXAM_DURATION_SEC = qData.examDurationSec || 45 * 60;
+
+      loadUserStorage();
+
+      // Sync latest server submissions for hub summary fallback
+      serverBestScores = {};
+      try {
+        const subRes = await fetch("/api/my-submissions", { credentials: "same-origin" });
+        if (subRes.ok) {
+          const subData = await subRes.json();
+          for (const sub of subData.submissions || []) {
+            if (!serverBestScores[sub.courseId]) {
+              serverBestScores[sub.courseId] = sub;
+            }
+          }
+        }
+      } catch {}
+
+      setAuthView(true);
+      switchView("hub");
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showLoginError("");
+
+      if (window.location.protocol === "file:") {
+        showLoginError("ไม่สามารถล็อกอินผ่าน file:// ได้ กรุณารัน npm start และเปิดผ่าน http://localhost:3000");
+        return;
+      }
+
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const studentName = document.getElementById("login-name").value.trim();
+      const btn = document.getElementById("login-submit-btn");
+
+      if (!email) {
+        showLoginError("กรุณากรอกอีเมลก่อนเข้าสู่ระบบ");
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        showLoginError("รูปแบบอีเมลไม่ถูกต้อง (ตัวอย่าง: student@example.com)");
+        return;
+      }
+
+      btn.disabled = true;
+      const origText = btn.textContent;
+      btn.textContent = "กำลังตรวจสอบอีเมล...";
+
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ email, studentName })
+        });
+        const rawText = await res.text();
+        let data = null;
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          data = null;
+        }
+        if (!res.ok || !data?.ok) {
+          showLoginError(data?.error || `เข้าสู่ระบบไม่สำเร็จ (HTTP ${res.status})`);
+          return;
+        }
+        await onAuthenticated(data.user);
+      } catch {
+        showLoginError("เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      try {
+        await fetch("/api/logout", { method: "POST", credentials: "same-origin" });
+      } catch {}
+      currentUser = null;
+      COURSES = {};
+      setAuthView(false);
+      document.getElementById("login-email").value = "";
+      document.getElementById("login-name").value = "";
+      showLoginError("");
+    });
+
+    // View Router
+    function switchView(target) {
+      if (!currentUser) {
+        setAuthView(false);
+        return;
+      }
+      if (target !== "hub" && !COURSES[target]) return;
+
+      appState.activeView = target;
+      document.documentElement.setAttribute("data-course", target);
+
+      document.querySelectorAll(".nav-tab").forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.nav === target);
+      });
+
+      const hubEl = document.getElementById("hub-view");
+      const examEl = document.getElementById("exam-view");
+      const modeControls = document.getElementById("exam-only-mode");
+      const printBtn = document.getElementById("exam-only-print");
+
+      if (target === "hub") {
+        hubEl.style.display = "block";
+        examEl.style.display = "none";
+        modeControls.style.display = "none";
+        printBtn.style.display = "none";
+
+        document.getElementById("top-badge").textContent = "∫";
+        document.getElementById("top-heading").textContent = "คลังข้อสอบจำลอง (Mock Exams)";
+        document.getElementById("top-sub").textContent = "รายวิชา ENG51 0109 & ENG51 0110 • รวมครบ 60 ข้อ";
+        updateHubBadges();
+      } else {
+        const c = getCourseObj();
+        hubEl.style.display = "none";
+        examEl.style.display = "grid";
+        modeControls.style.display = "inline-flex";
+        printBtn.style.display = "inline-flex";
+
+        document.getElementById("top-badge").textContent = c.code;
+        document.getElementById("top-heading").textContent = c.title;
+        document.getElementById("top-sub").textContent = c.subtitle;
+
+        hideSubmitError();
+        buildFilterPills();
+        renderExamAll();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateHubBadges() {
+      ["0109", "0110"].forEach((cid) => {
+        const st = appState.courses[cid];
+        const qs = COURSES[cid]?.questions || [];
+        const badge = document.getElementById(`hub-status-${cid}`);
+        badge.className = "status-chip";
+
+        const answeredCount = qs.filter((q) => Boolean(st.answers[q.id])).length;
+        if (st.graded) {
+          let ok = 0;
+          qs.forEach((q) => {
+            if (st.answers[q.id] === q.answer) ok++;
+          });
+          const pct = qs.length > 0 ? Math.round((ok / qs.length) * 100) : 0;
+          badge.textContent = `✓ ส่งแล้ว: ${ok}/${qs.length} (${pct}%)`;
+          badge.classList.add("done");
+        } else if (answeredCount > 0) {
+          badge.textContent = `ทำค้างไว้ ${answeredCount}/${qs.length} ข้อ`;
+          badge.classList.add("progress");
+        } else if (serverBestScores[cid]) {
+          const prev = serverBestScores[cid];
+          badge.textContent = `เคยส่งล่าสุด: ${prev.correct}/${prev.total} (${prev.percentage}%)`;
+          badge.classList.add("done");
+        } else {
+          badge.textContent = "พร้อมทำข้อสอบ";
+        }
+      });
+    }
+
+    // Timer Engine
+    const clockDisplay = document.getElementById("clock-display");
+    const timerToggleBtn = document.getElementById("timer-toggle-btn");
+    const timerResetBtn = document.getElementById("timer-reset-btn");
+    const timerStatusBadge = document.getElementById("timer-status-badge");
+    const timeUpBanner = document.getElementById("time-up-banner");
+
+    function updateClockUI() {
+      if (!currentUser || appState.activeView === "hub") return;
+      const st = getCourseState();
+      clockDisplay.textContent = formatTime(st.remainingSec);
+      clockDisplay.classList.toggle("warn", st.remainingSec <= 300);
+
+      if (st.graded) {
+        timerStatusBadge.textContent = "■ ส่งข้อสอบแล้ว";
+        timerStatusBadge.style.color = "var(--text-muted)";
+        timerToggleBtn.textContent = "พักเวลา";
+        timerToggleBtn.disabled = true;
+        timerResetBtn.disabled = true;
+        timeUpBanner.classList.remove("show");
+      } else if (st.remainingSec <= 0) {
+        timerStatusBadge.textContent = "■ หมดเวลา";
+        timerStatusBadge.style.color = "var(--danger)";
+        timerToggleBtn.textContent = "หมดเวลา";
+        timerToggleBtn.disabled = true;
+        timerResetBtn.disabled = false;
+        timeUpBanner.classList.add("show");
+      } else if (st.timerPaused) {
+        timerStatusBadge.textContent = "❚❚ พักเวลา";
+        timerStatusBadge.style.color = "var(--warning)";
+        timerToggleBtn.textContent = "เดินเวลาต่อ";
+        timerToggleBtn.disabled = false;
+        timerResetBtn.disabled = false;
+        timeUpBanner.classList.remove("show");
+      } else {
+        timerStatusBadge.textContent = "● กำลังเดิน";
+        timerStatusBadge.style.color = "var(--success)";
+        timerToggleBtn.textContent = "พักเวลา";
+        timerToggleBtn.disabled = false;
+        timerResetBtn.disabled = false;
+        timeUpBanner.classList.remove("show");
+      }
+    }
+
+    setInterval(() => {
+      if (!currentUser || appState.activeView === "hub") return;
+      const st = getCourseState();
+      if (!st.graded && !st.timerPaused && st.remainingSec > 0) {
+        st.remainingSec--;
+        updateClockUI();
+        if (st.remainingSec === 0 && !st.timeUpAlerted) {
+          st.timeUpAlerted = true;
+          saveApp();
+          openModal(
+            "⏰ หมดเวลาทำข้อสอบแล้ว",
+            "ครบเวลา 45 นาที (00:00) แล้ว นาฬิกาหยุดเดินให้อัตโนมัติ กรุณากดปุ่ม 'ส่งข้อสอบและตรวจคะแนน' เพื่อส่งคำตอบของคุณ",
+            null,
+            { infoOnly: true }
+          );
+        } else if (st.remainingSec % 5 === 0) {
+          saveApp();
+        }
+      }
+    }, 1000);
+
+    timerToggleBtn.addEventListener("click", () => {
+      const st = getCourseState();
+      if (st.graded || st.remainingSec <= 0) return;
+      st.timerPaused = !st.timerPaused;
+      updateClockUI();
+      saveApp();
+    });
+
+    timerResetBtn.addEventListener("click", () => {
+      const st = getCourseState();
+      if (st.graded) return;
+      st.remainingSec = EXAM_DURATION_SEC;
+      st.timerPaused = false;
+      st.timeUpAlerted = false;
+      updateClockUI();
+      saveApp();
+    });
+
+    // Modal Helper
+    const modalBackdrop = document.getElementById("confirm-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalDesc = document.getElementById("modal-desc");
+    const modalConfirm = document.getElementById("modal-confirm");
+    const modalCancel = document.getElementById("modal-cancel");
+    let modalCallback = null;
+
+    function openModal(title, desc, onConfirm, options = {}) {
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+      modalCallback = onConfirm || null;
+      if (options.infoOnly) {
+        modalCancel.style.display = "none";
+        modalConfirm.textContent = "รับทราบ";
+      } else {
+        modalCancel.style.display = "inline-flex";
+        modalConfirm.textContent = "ยืนยัน";
+      }
+      modalBackdrop.classList.add("show");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("show");
+      modalCallback = null;
+    }
+
+    modalCancel.addEventListener("click", closeModal);
+    modalConfirm.addEventListener("click", () => {
+      const cb = modalCallback;
+      closeModal();
+      if (cb) cb();
+    });
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    // Filter Pills Builder (only bind dynamic topic pills inside #topic-pills)
+    function attachFilterHandler(pillEl) {
+      pillEl.addEventListener("click", () => {
+        const st = getCourseState();
+        st.filter = pillEl.dataset.filter;
+        st.currentIndex = 0;
+        saveApp();
+        renderExamAll();
+      });
+    }
+
+    attachFilterHandler(document.getElementById("pill-wrong"));
+    attachFilterHandler(document.getElementById("pill-flagged"));
+
+    function buildFilterPills() {
+      const c = getCourseObj();
+      const container = document.getElementById("topic-pills");
+      container.innerHTML = c.filters
+        .map((f) => `<button class="pill" data-filter="${f.id}" type="button">${f.label}</button>`)
+        .join("");
+
+      container.querySelectorAll(".pill").forEach((pill) => {
+        attachFilterHandler(pill);
+      });
+    }
+
+    function syncFilterPills() {
+      const st = getCourseState();
+      document.getElementById("pill-wrong").style.display = st.graded ? "inline-block" : "none";
+      document.querySelectorAll(".filter-bar .pill").forEach((p) => {
+        p.classList.toggle("active", p.dataset.filter === st.filter);
+      });
+    }
+
+    function getFilteredQuestions() {
+      const c = getCourseObj();
+      const st = getCourseState();
+      return c.questions.filter((q) => {
+        if (st.filter === "all") return true;
+        if (st.filter === "wrong") return st.graded && st.answers[q.id] !== q.answer;
+        if (st.filter === "flagged") return Boolean(st.flags[q.id]);
+        return q.topic === st.filter;
+      });
+    }
+
+    function normalizeCurrentIndex(list) {
+      const st = getCourseState();
+      if (list.length === 0 || st.currentIndex >= list.length || st.currentIndex < 0) {
+        st.currentIndex = 0;
+      }
+      return st.viewMode === "cbt" && list.length > 0 ? list[st.currentIndex].id : null;
+    }
+
+    // Matrix Renderer
+    function renderMatrix(activeQId) {
+      const c = getCourseObj();
+      const st = getCourseState();
+      const grid = document.getElementById("matrix-grid");
+      grid.innerHTML = "";
+      const answeredCount = c.questions.filter((q) => Boolean(st.answers[q.id])).length;
+      document.getElementById("answered-counter").textContent = `${answeredCount} / ${c.questions.length}`;
+
+      c.questions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "m-cell";
+        btn.textContent = q.id;
+        btn.title = `ข้อที่ ${q.id}: ${q.topicName}`;
+
+        if (st.answers[q.id]) btn.classList.add("answered");
+        if (st.flags[q.id]) btn.classList.add("flagged");
+        if (st.viewMode === "cbt" && activeQId !== null && q.id === activeQId) {
+          btn.classList.add("active-q");
+        }
+
+        if (st.graded) {
+          if (st.answers[q.id] === q.answer) btn.classList.add("res-ok");
+          else btn.classList.add("res-err");
+        }
+
+        btn.addEventListener("click", () => {
+          if (st.viewMode === "cbt") {
+            st.filter = "all";
+            st.currentIndex = idx;
+            saveApp();
+            renderExamAll();
+          } else {
+            const target = document.getElementById(`q-card-${q.id}`);
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "center" });
+            } else {
+              st.filter = "all";
+              saveApp();
+              renderExamAll();
+              setTimeout(() => {
+                document.getElementById(`q-card-${q.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+              }, 50);
+            }
+          }
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    // Question Card Builder
+    function createQuestionCard(q, listPos, listTotal) {
+      const st = getCourseState();
+      const card = document.createElement("article");
+      card.className = "q-card";
+      card.id = `q-card-${q.id}`;
+
+      const userAns = st.answers[q.id];
+      const isFlagged = Boolean(st.flags[q.id]);
+      const revealThis = st.graded || st.showAllKey || (st.instantMode && Boolean(userAns));
+
+      if (isFlagged) card.classList.add("is-flagged");
+      if (revealThis && userAns) {
+        if (userAns === q.answer) card.classList.add("status-correct");
+        else card.classList.add("status-wrong");
+      }
+
+      const keys = ["ก", "ข", "ค", "ง", "จ"];
+      const choicesHtml = keys
+        .map((k, i) => {
+          const isSel = userAns === k;
+          let cls = "choice-item";
+          if (isSel) cls += " selected";
+
+          if (revealThis) {
+            if (k === q.answer) cls += " correct-ans";
+            else if (isSel && k !== q.answer) cls += " wrong-ans";
+          }
+
+          const kbdTag = st.viewMode === "cbt" && !isPrintingAll ? `<span class="kbd-hint">${i + 1}</span>` : "";
+
+          return `
+            <div class="${cls}" role="radio" aria-checked="${isSel}" aria-disabled="${st.graded}" tabindex="${st.graded ? "-1" : "0"}" data-qid="${q.id}" data-key="${k}">
+              <div class="choice-left">
+                <span class="choice-radio">${k}</span>
+                <div>${q.choices[k]}</div>
+              </div>
+              ${kbdTag}
+            </div>
+          `;
+        })
+        .join("");
+
+      let statusBadge = "";
+      if (revealThis) {
+        if (!userAns) {
+          statusBadge = `<span class="sol-status skip">ไม่ได้ตอบ</span>`;
+        } else if (userAns === q.answer) {
+          statusBadge = `<span class="sol-status ok">✓ ตอบถูกต้อง</span>`;
+        } else {
+          statusBadge = `<span class="sol-status err">✕ ตอบผิด (คุณเลือก ${userAns})</span>`;
+        }
+      }
+
+      const cbtFooter =
+        st.viewMode === "cbt" && !isPrintingAll
+          ? `
+        <div class="cbt-nav">
+          <button class="btn btn-secondary" id="prev-q-btn" type="button" ${listPos === 0 ? "disabled" : ""}>← ข้อก่อนหน้า</button>
+          <span style="font-size: 0.84rem; color: var(--text-muted);">ข้อที่ ${listPos + 1} จาก ${listTotal}</span>
+          ${
+            listPos < listTotal - 1
+              ? `<button class="btn btn-primary" id="next-q-btn" type="button">ข้อถัดไป →</button>`
+              : `<button class="btn btn-primary" id="finish-cbt-btn" type="button" ${st.graded || isSubmitting ? "disabled" : ""}>${
+                  st.graded ? "✓ ส่งข้อสอบแล้ว" : "ส่งข้อสอบ ✓"
+                }</button>`
+          }
+        </div>
+      `
+          : "";
+
+      card.innerHTML = `
+        <div class="q-header">
+          <div class="q-meta-left">
+            <span class="q-badge-num">ข้อที่ ${String(q.id).padStart(2, "0")}</span>
+            <span class="q-topic-label">${q.topicName}</span>
+          </div>
+          <button class="flag-btn ${isFlagged ? "flagged" : ""}" data-flag="${q.id}" type="button">
+            ${isFlagged ? "⚑ ปักธงทบทวนแล้ว" : "⚐ ปักธงทบทวน"}
+          </button>
+        </div>
+
+        <div class="q-body">${q.prompt}</div>
+
+        <div class="choices-grid" role="radiogroup">${choicesHtml}</div>
+
+        <div class="solution-box ${revealThis ? "open" : ""}">
+          <div class="sol-header">
+            <span class="sol-badge">เฉลยที่ถูกต้อง: ข้อ ${q.answer}</span>
+            ${statusBadge}
+          </div>
+          <div class="sol-step"><strong>แนวคิด / สูตรที่ใช้:</strong> ${q.concept}</div>
+          <div class="sol-step"><strong>วิธีทำ:</strong> ${q.steps}</div>
+        </div>
+
+        ${cbtFooter}
+      `;
+
+      return card;
+    }
+
+    // Stage Renderer
+    function renderStage(list) {
+      const st = getCourseState();
+      const stage = document.getElementById("exam-stage");
+      stage.innerHTML = "";
+      stage.classList.toggle("is-locked", Boolean(st.graded));
+
+      if (list.length === 0) {
+        stage.innerHTML = `
+          <div class="q-card" style="text-align: center; padding: 36px 20px; color: var(--text-muted);">
+            ไม่พบข้อสอบในตัวกรองที่เลือก
+          </div>
+        `;
+        return;
+      }
+
+      if (st.viewMode === "cbt" && !isPrintingAll) {
+        const q = list[st.currentIndex];
+        stage.appendChild(createQuestionCard(q, st.currentIndex, list.length));
+
+        document.getElementById("prev-q-btn")?.addEventListener("click", () => {
+          if (st.currentIndex > 0) {
+            st.currentIndex--;
+            saveApp();
+            renderExamAll();
+          }
+        });
+        document.getElementById("next-q-btn")?.addEventListener("click", () => {
+          if (st.currentIndex < list.length - 1) {
+            st.currentIndex++;
+            saveApp();
+            renderExamAll();
+          }
+        });
+        document.getElementById("finish-cbt-btn")?.addEventListener("click", triggerSubmit);
+      } else {
+        list.forEach((q, idx) => {
+          stage.appendChild(createQuestionCard(q, idx, list.length));
+        });
+      }
+
+      stage.querySelectorAll(".choice-item").forEach((el) => {
+        const selectChoice = () => {
+          if (st.graded || isSubmitting) return;
+          const qid = Number(el.dataset.qid);
+          const key = el.dataset.key;
+          st.answers[qid] = key;
+          saveApp();
+          renderExamAll();
+        };
+        el.addEventListener("click", selectChoice);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectChoice();
+          }
+        });
+      });
+
+      stage.querySelectorAll(".flag-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.dataset.flag);
+          if (st.flags[qid]) delete st.flags[qid];
+          else st.flags[qid] = true;
+          saveApp();
+          renderExamAll();
+        });
+      });
+    }
+
+    // Dashboard Renderer
+    function computeDashboard() {
+      const c = getCourseObj();
+      const st = getCourseState();
+      const dash = document.getElementById("result-dashboard");
+
+      if (!st.graded) {
+        dash.style.display = "none";
+        return;
+      }
+
+      dash.style.display = "block";
+
+      let correct = 0;
+      let answered = 0;
+      const groupScores = {};
+      Object.entries(c.groups).forEach(([k, v]) => {
+        groupScores[k] = { label: v.label, total: v.total, ok: 0 };
+      });
+
+      c.questions.forEach((q) => {
+        const ans = st.answers[q.id];
+        if (ans) answered++;
+        if (ans === q.answer) {
+          correct++;
+          if (groupScores[q.topic]) groupScores[q.topic].ok++;
+        }
+      });
+
+      const wrong = answered - correct;
+      const skip = c.questions.length - answered;
+      const pct = Math.round((correct / c.questions.length) * 100);
+
+      const circumference = 263.89;
+      const offset = circumference - (pct / 100) * circumference;
+      document.getElementById("ring-progress").style.strokeDashoffset = offset;
+      document.getElementById("dash-pct").textContent = `${pct}%`;
+      document.getElementById("dash-frac").textContent = `${correct}/${c.questions.length}`;
+
+      document.getElementById("dash-correct").textContent = correct;
+      document.getElementById("dash-wrong").textContent = wrong;
+      document.getElementById("dash-skip").textContent = skip;
+
+      const elapsed = EXAM_DURATION_SEC - st.remainingSec;
+      document.getElementById("dash-time").textContent = st.serverResult?.elapsedFormatted || formatTime(elapsed);
+
+      const tier = pct >= 80 ? c.verdicts.high : pct >= 60 ? c.verdicts.mid : c.verdicts.low;
+      document.getElementById("dash-verdict").textContent = tier[0];
+      document.getElementById("dash-advice").textContent = tier[1];
+
+      const notifyPill = document.getElementById("dash-notify-pill");
+      if (currentUser) {
+        notifyPill.style.display = "inline-flex";
+        notifyPill.className = "notify-pill";
+        if (st.notification?.sent) {
+          notifyPill.classList.add("sent");
+          notifyPill.textContent = `✓ บันทึกผลของ ${currentUser.email} และแจ้งเตือนผู้สอนแล้ว`;
+        } else if (st.notification?.status === "failed") {
+          notifyPill.classList.add("warn");
+          notifyPill.textContent = `✓ บันทึกผลของ ${currentUser.email} ลงเซิร์ฟเวอร์แล้ว (แจ้งเตือนเมลไม่สำเร็จ: ${st.notification.message})`;
+        } else {
+          notifyPill.classList.add("sent");
+          notifyPill.textContent = `✓ บันทึกผลสอบของ ${currentUser.email} เรียบร้อยแล้ว`;
+        }
+      } else {
+        notifyPill.style.display = "none";
+      }
+
+      const mGrid = document.getElementById("mastery-grid");
+      mGrid.innerHTML = Object.values(groupScores)
+        .map((g) => {
+          const gPct = Math.round((g.ok / g.total) * 100);
+          return `
+            <div class="mastery-card">
+              <div class="mastery-head">
+                <span>${g.label}</span>
+                <span>${g.ok}/${g.total} (${gPct}%)</span>
+              </div>
+              <div class="mastery-bar">
+                <div class="mastery-fill" style="width: ${gPct}%;"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function syncControlsUI() {
+      const st = getCourseState();
+      document.getElementById("mode-scroll-btn").classList.toggle("active", st.viewMode === "scroll");
+      document.getElementById("mode-cbt-btn").classList.toggle("active", st.viewMode === "cbt");
+
+      const instantEl = document.getElementById("instant-mode-toggle");
+      const showAllEl = document.getElementById("show-all-toggle");
+      instantEl.checked = st.instantMode;
+      showAllEl.checked = st.showAllKey;
+      instantEl.disabled = Boolean(st.graded);
+      showAllEl.disabled = Boolean(st.graded);
+
+      const submitBtn = document.getElementById("submit-exam-btn");
+      if (isSubmitting) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "กำลังตรวจและบันทึกคะแนน...";
+      } else if (st.graded) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "✓ ส่งข้อสอบแล้ว";
+      } else {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "ส่งข้อสอบและตรวจคะแนน";
+      }
+
+      syncFilterPills();
+      updateClockUI();
+    }
+
+    function renderExamAll() {
+      if (!currentUser || appState.activeView === "hub") return;
+      const list = getFilteredQuestions();
+      const activeQId = normalizeCurrentIndex(list);
+      syncControlsUI();
+      computeDashboard();
+      renderMatrix(activeQId);
+      renderStage(list);
+    }
+
+    function showSubmitError(msg) {
+      const box = document.getElementById("submit-error-banner");
+      box.textContent = msg;
+      box.classList.add("show");
+    }
+
+    function hideSubmitError() {
+      const box = document.getElementById("submit-error-banner");
+      box.textContent = "";
+      box.classList.remove("show");
+    }
+
+    // Submit Workflow (Server-side grading + GAS email notification)
+    async function finalizeExam() {
+      const st = getCourseState();
+      if (st.graded || isSubmitting) return;
+
+      hideSubmitError();
+      isSubmitting = true;
+      syncControlsUI();
+
+      try {
+        const res = await fetch("/api/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            courseId: appState.activeView,
+            answers: st.answers,
+            remainingSec: st.remainingSec,
+            flags: st.flags
+          })
+        });
+
+        if (res.status === 401) {
+          showSubmitError("เซสชันหมดอายุ กรุณาเข้าสู่ระบบด้วยอีเมลใหม่อีกครั้ง (คำตอบของคุณยังถูกเก็บไว้)");
+          return;
+        }
+
+        const rawText = await res.text();
+        let data = null;
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          data = null;
+        }
+        if (!res.ok || !data?.ok) {
+          showSubmitError(data?.error || `เกิดข้อผิดพลาดในการส่งข้อสอบ (HTTP ${res.status})`);
+          return;
+        }
+
+        st.graded = true;
+        st.timerPaused = true;
+        st.serverResult = data.submission;
+        st.notification = data.notification;
+        serverBestScores[appState.activeView] = data.submission;
+        saveApp();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch {
+        showSubmitError("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์เพื่อส่งข้อสอบได้ กรุณาลองกดส่งใหม่อีกครั้ง");
+      } finally {
+        isSubmitting = false;
+        renderExamAll();
+      }
+    }
+
+    function triggerSubmit() {
+      const c = getCourseObj();
+      const st = getCourseState();
+      if (st.graded || isSubmitting) return;
+
+      const answeredCount = c.questions.filter((q) => Boolean(st.answers[q.id])).length;
+      const unanswered = c.questions.length - answeredCount;
+      const flaggedCount = c.questions.filter((q) => Boolean(st.flags[q.id])).length;
+
+      if (unanswered > 0 || flaggedCount > 0) {
+        let msg = "คุณต้องการส่งข้อสอบและตรวจคะแนนเลยหรือไม่?";
+        if (unanswered > 0) msg += ` (ยังไม่ได้ตอบ ${unanswered} ข้อ)`;
+        if (flaggedCount > 0) msg += ` (มีข้อที่ปักธงทบทวน ${flaggedCount} ข้อ)`;
+        openModal("ยืนยันการส่งข้อสอบ", msg, finalizeExam);
+      } else {
+        finalizeExam();
+      }
+    }
+
+    // Global Navigation Events
+    document.querySelectorAll(".nav-tab").forEach((tab) => {
+      tab.addEventListener("click", () => switchView(tab.dataset.nav));
+    });
+
+    document.querySelectorAll("[data-open-course]").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.openCourse));
+    });
+
+    document.getElementById("brand-home-trigger").addEventListener("click", () => {
+      if (currentUser) switchView("hub");
+    });
+    document.getElementById("back-hub-btn").addEventListener("click", () => switchView("hub"));
+
+    // Theme Toggle
+    document.getElementById("theme-btn").addEventListener("click", () => {
+      appState.theme = appState.theme === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", appState.theme);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, appState.theme);
+      } catch {}
+    });
+
+    // Copy Link Button (race-safe)
+    const copyBtn = document.getElementById("copy-link-btn");
+    copyBtn.addEventListener("click", async () => {
+      const url = window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        copyBtn.textContent = "✓ คัดลอกลิงก์แล้ว!";
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyBtn.textContent = COPY_LINK_DEFAULT;
+          copyTimer = null;
+        }, 2000);
+      } catch {
+        prompt("คัดลอกลิงก์ด้านล่างเพื่อส่งให้เพื่อน:", url);
+      }
+    });
+
+    // Exam View Controls
+    document.getElementById("mode-scroll-btn").addEventListener("click", () => {
+      const st = getCourseState();
+      st.viewMode = "scroll";
+      saveApp();
+      renderExamAll();
+    });
+
+    document.getElementById("mode-cbt-btn").addEventListener("click", () => {
+      const st = getCourseState();
+      st.viewMode = "cbt";
+      saveApp();
+      renderExamAll();
+    });
+
+    document.getElementById("instant-mode-toggle").addEventListener("change", (e) => {
+      const st = getCourseState();
+      if (st.graded) return;
+      st.instantMode = e.target.checked;
+      saveApp();
+      renderExamAll();
+    });
+
+    document.getElementById("show-all-toggle").addEventListener("change", (e) => {
+      const st = getCourseState();
+      if (st.graded) return;
+      st.showAllKey = e.target.checked;
+      saveApp();
+      renderExamAll();
+    });
+
+    document.getElementById("submit-exam-btn").addEventListener("click", triggerSubmit);
+
+    document.getElementById("reset-exam-btn").addEventListener("click", () => {
+      const c = getCourseObj();
+      openModal(
+        `ล้างคำตอบวิชา ${c.code}`,
+        "คำตอบที่เลือกไว้ทั้งหมด ประวัติการปักธง และเวลาสอบรอบปัจจุบันจะถูกรีเซ็ตเพื่อทำรอบใหม่ (ผลสอบที่ส่งไปแล้วจะยังถูกเก็บไว้ในระบบ)",
+        () => {
+          appState.courses[appState.activeView] = defaultCourseState();
+          hideSubmitError();
+          saveApp();
+          renderExamAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      );
+    });
+
+    // Expand all filtered questions when printing from CBT mode
+    window.addEventListener("beforeprint", () => {
+      if (!currentUser || appState.activeView === "hub") return;
+      const st = getCourseState();
+      if (st.viewMode === "cbt") {
+        isPrintingAll = true;
+        renderStage(getFilteredQuestions());
+      }
+    });
+
+    window.addEventListener("afterprint", () => {
+      if (isPrintingAll) {
+        isPrintingAll = false;
+        if (currentUser && appState.activeView !== "hub") {
+          renderExamAll();
+        }
+      }
+    });
+
+    // Keyboard Shortcuts (CBT Mode + Escape for Modal)
+    document.addEventListener("keydown", (e) => {
+      if (modalBackdrop.classList.contains("show")) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeModal();
+        }
+        return;
+      }
+
+      if (!currentUser || appState.activeView === "hub") return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const activeTag = document.activeElement?.tagName;
+      if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") return;
+
+      const st = getCourseState();
+      if (st.viewMode !== "cbt") return;
+
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      normalizeCurrentIndex(list);
+      const currentQ = list[st.currentIndex];
+      if (!currentQ) return;
+
+      if (e.key === "ArrowRight" && st.currentIndex < list.length - 1) {
+        st.currentIndex++;
+        saveApp();
+        renderExamAll();
+      } else if (e.key === "ArrowLeft" && st.currentIndex > 0) {
+        st.currentIndex--;
+        saveApp();
+        renderExamAll();
+      } else if (["1", "2", "3", "4", "5"].includes(e.key)) {
+        if (st.graded || isSubmitting) return;
+        const keyMap = ["ก", "ข", "ค", "ง", "จ"];
+        st.answers[currentQ.id] = keyMap[Number(e.key) - 1];
+        saveApp();
+        renderExamAll();
+      } else if (e.key.toLowerCase() === "f") {
+        if (st.flags[currentQ.id]) delete st.flags[currentQ.id];
+        else st.flags[currentQ.id] = true;
+        saveApp();
+        renderExamAll();
+      }
+    });
+
+    // Boot
+    bootstrapSession();
+  </script>
+</body>
+</html>
