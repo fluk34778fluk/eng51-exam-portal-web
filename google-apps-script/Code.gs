@@ -85,7 +85,13 @@ function readSubmissionsFromSheet(courseIdFilter, emailFilter) {
     const r = values[i];
     const email = String(r[1] || "");
     const courseCode = String(r[3] || "");
-    const courseId = courseCode.indexOf("0110") !== -1 ? "0110" : courseCode.indexOf("0109") !== -1 ? "0109" : "";
+    const courseId = courseCode.indexOf("0110") !== -1
+      ? "0110"
+      : courseCode.indexOf("0109") !== -1
+      ? "0109"
+      : courseCode.indexOf("ENGLISH") !== -1
+      ? "english"
+      : "";
 
     if (courseIdFilter && courseId !== courseIdFilter) continue;
     if (emailFilter && email.toLowerCase().indexOf(String(emailFilter).toLowerCase()) === -1) continue;

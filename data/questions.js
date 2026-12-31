@@ -1,5 +1,7 @@
-// Authoritative question bank for ENG51 0109 & ENG51 0110 (60 questions total)
+// Authoritative question bank for ENG51 0109, ENG51 0110, & English Proficiency Exam
 "use strict";
+
+const { QUESTIONS_ENGLISH } = require("./englishQuestions");
 
 const frac = (t, b) => `<span class="frac"><span>${t}</span><span>${b}</span></span>`;
     const defInt = (l, h) => `<span class="int-wrap"><span class="int-sym">∫</span><span class="int-limits"><span>${h}</span><span>${l}</span></span></span>`;
@@ -861,6 +863,8 @@ const frac = (t, b) => `<span class="frac"><span>${t}</span><span>${b}</span></s
         code: "ENG51 0109",
         title: "Basic Integration — Mock Examination",
         subtitle: "แบบทดสอบมาตรฐานรายวิชาแคลคูลัส (30 ข้อ • 5 หมวดเนื้อหาหลัก)",
+        durationSec: 45 * 60,
+        choiceKeys: ["ก", "ข", "ค", "ง", "จ"],
         questions: QUESTIONS_0109,
         filters: [
           { id: "all", label: "ทั้งหมด (30)" },
@@ -887,6 +891,8 @@ const frac = (t, b) => `<span class="frac"><span>${t}</span><span>${b}</span></s
         code: "ENG51 0110",
         title: "Integrals — Mock Examination",
         subtitle: "แบบทดสอบมาตรฐานรายวิชาแคลคูลัส (30 ข้อ • Part A / Part B / Part C)",
+        durationSec: 45 * 60,
+        choiceKeys: ["ก", "ข", "ค", "ง", "จ"],
         questions: QUESTIONS_0110,
         filters: [
           { id: "all", label: "ทั้งหมด (30)" },
@@ -904,6 +910,34 @@ const frac = (t, b) => `<span class="frac"><span>${t}</span><span>${b}</span></s
           mid: ["ผ่านเกณฑ์มาตรฐาน — ต่อยอดได้อีก", "จับหลักการหลักได้แล้ว ลองกดดูตัวกรอง 'เฉพาะข้อที่ผิด' เพื่อเช็กจุดที่ยังสับสนระหว่างสูตร"],
           low: ["ควรทบทวนหลักการแยกเทคนิคแต่ละพาร์ท", "แนะนำเปิด 'โหมดติว (เฉลยทันทีที่เลือก)' และไล่ฝึกทีละ Part (Part A → B → C) ก่อนจับเวลาใหม่"]
         }
+      },
+      "english": {
+        code: "ENGLISH",
+        title: "English Proficiency Exam — Mock Test",
+        subtitle: "แนวข้อสอบวัดสมิทธิภาพภาษาอังกฤษ เมษายน 2027 (50 ข้อ • ระดับ A2–B1 • 60 นาที)",
+        durationSec: 60 * 60,
+        choiceKeys: ["ก", "ข", "ค", "ง"],
+        questions: QUESTIONS_ENGLISH,
+        filters: [
+          { id: "all", label: "ทั้งหมด (50)" },
+          { id: "vocab", label: "Part 1: Vocabulary (1–10)" },
+          { id: "grammar", label: "Part 2: Grammar (11–25)" },
+          { id: "conversation", label: "Part 3: Conversation (26–35)" },
+          { id: "reading", label: "Part 4: Reading (36–45)" },
+          { id: "error", label: "Part 5: Error & Sentence (46–50)" }
+        ],
+        groups: {
+          vocab: { label: "Part 1: Vocabulary (1–10)", total: 10 },
+          grammar: { label: "Part 2: Grammar (11–25)", total: 15 },
+          conversation: { label: "Part 3: Conversation (26–35)", total: 10 },
+          reading: { label: "Part 4: Reading (36–45)", total: 10 },
+          error: { label: "Part 5: Error & Sentence (46–50)", total: 5 }
+        },
+        verdicts: {
+          high: ["ดีเยี่ยม! (40–50 คะแนน) พื้นฐานภาษาอังกฤษแข็งแกร่ง", "พร้อมฝึกข้อสอบระดับยากขึ้น และทบทวนจุดที่พลาดเล็กน้อยเพื่อเก็บคะแนนเต็มในเดือนเมษายน 2027"],
+          mid: ["ดี – ดีมาก (30–39 คะแนน) — ต่อยอดได้อีก", "เข้าใจโครงสร้างหลักแล้ว ลองกดดูตัวกรอง 'เฉพาะข้อที่ผิด' เพื่อทบทวน Grammar และ Reading เพิ่มเติม"],
+          low: ["ควรทบทวนคำศัพท์และโครงสร้างประโยคพื้นฐาน", "แนะนำเปิด 'โหมดติว (เฉลยทันทีที่เลือก)' ฝึกแปลโจทย์และทบทวนทีละ Part ก่อนทำจับเวลาใหม่อีกครั้ง"]
+        }
       }
     };
 
@@ -915,6 +949,7 @@ module.exports = {
   dblIntSub,
   QUESTIONS_0109,
   QUESTIONS_0110,
+  QUESTIONS_ENGLISH,
   COURSES,
   EXAM_DURATION_SEC,
 };

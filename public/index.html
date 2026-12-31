@@ -525,7 +525,7 @@
     /* HUB VIEW */
     #hub-view {
       display: none;
-      max-width: 980px;
+      max-width: 1120px;
       width: 100%;
       margin: 0 auto;
       padding: 26px 20px 56px 20px;
@@ -584,14 +584,8 @@
 
     .exam-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
       gap: 20px;
-    }
-
-    @media (max-width: 740px) {
-      .exam-grid {
-        grid-template-columns: 1fr;
-      }
     }
 
     .exam-card {
@@ -617,6 +611,10 @@
 
     .exam-card.card-teal:hover {
       border-color: var(--teal-border);
+    }
+
+    .exam-card.card-amber:hover {
+      border-color: var(--amber-border);
     }
 
     .card-top {
@@ -645,6 +643,35 @@
       background: var(--teal-soft);
       color: var(--teal);
       border: 1px solid var(--teal-border);
+    }
+
+    .code-tag.amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .passage-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    .passage-title {
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--brand);
+      margin-bottom: 6px;
+    }
+
+    .passage-box p {
+      margin: 0;
+      color: var(--text-main);
     }
 
     .status-chip {
@@ -750,6 +777,15 @@
 
     .start-btn.teal:hover {
       background: #115e59;
+    }
+
+    .start-btn.amber {
+      background: #b45309;
+      color: #ffffff;
+    }
+
+    .start-btn.amber:hover {
+      background: #92400e;
     }
 
     .features-bar {
@@ -1577,12 +1613,14 @@
       [data-auth="guest"] #exam-view,
       [data-course="hub"] #exam-view,
       [data-course="0109"] #hub-view,
-      [data-course="0110"] #hub-view {
+      [data-course="0110"] #hub-view,
+      [data-course="english"] #hub-view {
         display: none !important;
       }
 
       [data-auth="user"][data-course="0109"] #exam-view,
-      [data-auth="user"][data-course="0110"] #exam-view {
+      [data-auth="user"][data-course="0110"] #exam-view,
+      [data-auth="user"][data-course="english"] #exam-view {
         display: block !important;
         padding: 0;
         margin: 0;
@@ -1618,6 +1656,7 @@
         <button class="nav-tab active" data-nav="hub">🏠 หน้าหลัก</button>
         <button class="nav-tab" data-nav="0109">ENG51 0109</button>
         <button class="nav-tab" data-nav="0110">ENG51 0110</button>
+        <button class="nav-tab" data-nav="english">English</button>
       </div>
 
       <div class="topbar-controls">
@@ -1761,6 +1800,35 @@
           </button>
         </div>
       </article>
+
+      <!-- Card 3: English Proficiency Exam -->
+      <article class="exam-card card-amber">
+        <div>
+          <div class="card-top">
+            <span class="code-tag amber">ENGLISH</span>
+            <span class="status-chip" id="hub-status-english">พร้อมทำข้อสอบ</span>
+          </div>
+          <h3 class="exam-title">English Proficiency Exam</h3>
+          <p class="exam-desc">
+            แนวข้อสอบวัดสมิทธิภาพภาษาอังกฤษ เตรียมสอบเมษายน 2027 (ระดับพื้นฐานถึงปานกลาง A2–B1)
+          </p>
+          <ul class="topic-list">
+            <li><span style="color: var(--amber); font-weight: 700;">•</span> <span>Part 1–2: Vocabulary &amp; Grammar (ข้อ 1–25)</span></li>
+            <li><span style="color: var(--amber); font-weight: 700;">•</span> <span>Part 3: Conversation บทสนทนา (ข้อ 26–35)</span></li>
+            <li><span style="color: var(--amber); font-weight: 700;">•</span> <span>Part 4–5: Reading &amp; Error Identification (ข้อ 36–50)</span></li>
+          </ul>
+        </div>
+
+        <div class="card-footer">
+          <div class="meta-strip">
+            <span>📝 ปรนัย 50 ข้อ (4 ตัวเลือก)</span>
+            <span>⏱️ เวลาแนะนำ 60 นาที</span>
+          </div>
+          <button class="start-btn amber" data-open-course="english" type="button">
+            เข้าทำข้อสอบ English →
+          </button>
+        </div>
+      </article>
     </section>
 
     <section class="features-bar">
@@ -1837,7 +1905,7 @@
       <!-- Timer Card -->
       <div class="side-card">
         <div class="side-title">
-          <span>เวลาทำข้อสอบ (45 นาที)</span>
+          <span id="timer-title">เวลาทำข้อสอบ (45 นาที)</span>
           <span id="timer-status-badge" style="color: var(--success); font-size: 0.75rem;">● กำลังเดิน</span>
         </div>
         <div class="timer-display">
@@ -1852,7 +1920,7 @@
       <!-- Digital Answer Sheet Matrix -->
       <div class="side-card">
         <div class="side-title">
-          <span>กระดาษคำตอบ (1–30)</span>
+          <span id="matrix-title">กระดาษคำตอบ (1–30)</span>
           <span id="answered-counter" style="color: var(--brand);">0 / 30</span>
         </div>
         <div class="matrix-legend">
@@ -1928,7 +1996,11 @@
     let copyTimer = null;
     let serverBestScores = {};
 
-    function defaultCourseState() {
+    function getCourseDuration(cid) {
+      return COURSES[cid]?.durationSec || EXAM_DURATION_SEC;
+    }
+
+    function defaultCourseState(cid) {
       return {
         answers: {},
         flags: {},
@@ -1938,7 +2010,7 @@
         filter: "all",
         instantMode: false,
         showAllKey: false,
-        remainingSec: EXAM_DURATION_SEC,
+        remainingSec: getCourseDuration(cid),
         timerPaused: false,
         timeUpAlerted: false,
         serverResult: null,
@@ -1950,8 +2022,9 @@
       activeView: "hub",
       theme: localStorage.getItem(THEME_STORAGE_KEY) || "light",
       courses: {
-        "0109": defaultCourseState(),
-        "0110": defaultCourseState()
+        "0109": defaultCourseState("0109"),
+        "0110": defaultCourseState("0110"),
+        "english": defaultCourseState("english")
       }
     };
 
@@ -1962,22 +2035,23 @@
     }
 
     function loadUserStorage() {
-      appState.courses = {
-        "0109": defaultCourseState(),
-        "0110": defaultCourseState()
-      };
+      const courseIds = Object.keys(COURSES);
+      appState.courses = {};
+      for (const cid of courseIds) {
+        appState.courses[cid] = defaultCourseState(cid);
+      }
       const key = getStorageKey();
       if (!key) return;
       try {
         const saved = JSON.parse(localStorage.getItem(key));
         if (saved && typeof saved === "object") {
-          for (const cid of ["0109", "0110"]) {
+          for (const cid of courseIds) {
             if (saved.courses?.[cid]) {
-              const merged = { ...defaultCourseState(), ...saved.courses[cid] };
+              const merged = { ...defaultCourseState(cid), ...saved.courses[cid] };
               if (!merged.answers || typeof merged.answers !== "object") merged.answers = {};
               if (!merged.flags || typeof merged.flags !== "object") merged.flags = {};
               if (typeof merged.remainingSec !== "number" || Number.isNaN(merged.remainingSec)) {
-                merged.remainingSec = EXAM_DURATION_SEC;
+                merged.remainingSec = getCourseDuration(cid);
               }
               appState.courses[cid] = merged;
             }
@@ -2429,6 +2503,7 @@
       const grid = document.getElementById("matrix-grid");
       grid.innerHTML = "";
       const answeredCount = c.questions.filter((q) => Boolean(st.answers[q.id])).length;
+      document.getElementById("matrix-title").textContent = `กระดาษคำตอบ (1–${c.questions.length})`;
       document.getElementById("answered-counter").textContent = `${answeredCount} / ${c.questions.length}`;
 
       c.questions.forEach((q, idx) => {
@@ -2491,7 +2566,7 @@
         else card.classList.add("status-wrong");
       }
 
-      const keys = ["ก", "ข", "ค", "ง", "จ"];
+      const keys = q.choiceKeys || getCourseObj().choiceKeys || ["ก", "ข", "ค", "ง", "จ"];
       const choicesHtml = keys
         .map((k, i) => {
           const isSel = userAns === k;
@@ -2688,7 +2763,7 @@
       document.getElementById("dash-wrong").textContent = wrong;
       document.getElementById("dash-skip").textContent = skip;
 
-      const elapsed = EXAM_DURATION_SEC - st.remainingSec;
+      const elapsed = getCourseDuration(appState.activeView) - st.remainingSec;
       document.getElementById("dash-time").textContent = st.serverResult?.elapsedFormatted || formatTime(elapsed);
 
       const tier = pct >= 80 ? c.verdicts.high : pct >= 60 ? c.verdicts.mid : c.verdicts.low;
@@ -2934,7 +3009,7 @@
         `ล้างคำตอบวิชา ${c.code}`,
         "คำตอบที่เลือกไว้ทั้งหมด ประวัติการปักธง และเวลาสอบรอบปัจจุบันจะถูกรีเซ็ตเพื่อทำรอบใหม่ (ผลสอบที่ส่งไปแล้วจะยังถูกเก็บไว้ในระบบ)",
         () => {
-          appState.courses[appState.activeView] = defaultCourseState();
+          appState.courses[appState.activeView] = defaultCourseState(appState.activeView);
           hideSubmitError();
           saveApp();
           renderExamAll();
@@ -2997,8 +3072,10 @@
         renderExamAll();
       } else if (["1", "2", "3", "4", "5"].includes(e.key)) {
         if (st.graded || isSubmitting) return;
-        const keyMap = ["ก", "ข", "ค", "ง", "จ"];
-        st.answers[currentQ.id] = keyMap[Number(e.key) - 1];
+        const keyMap = currentQ.choiceKeys || getCourseObj().choiceKeys || ["ก", "ข", "ค", "ง", "จ"];
+        const chosenKey = keyMap[Number(e.key) - 1];
+        if (!chosenKey) return;
+        st.answers[currentQ.id] = chosenKey;
         saveApp();
         renderExamAll();
       } else if (e.key.toLowerCase() === "f") {

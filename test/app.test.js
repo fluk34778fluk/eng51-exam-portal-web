@@ -352,3 +352,30 @@ test("Netlify serverless function handler supports login, questions, submit, and
   assert.equal(adminBody.submissions.length, 1);
   assert.equal(adminBody.submissions[0].email, "netlify-user@example.com");
 });
+
+test("English Proficiency Exam has 50 valid 4-choice questions and grades 60-minute duration", () => {
+  const eng = COURSES["english"];
+  assert.ok(eng);
+  assert.equal(eng.questions.length, 50);
+  assert.equal(eng.durationSec, 3600);
+  assert.deepEqual(eng.choiceKeys, ["ก", "ข", "ค", "ง"]);
+
+  const allCorrect = {};
+  for (const q of eng.questions) {
+    assert.deepEqual(Object.keys(q.choices), ["ก", "ข", "ค", "ง"]);
+    assert.ok(q.choices[q.answer], `Invalid answer on English Q${q.id}`);
+    allCorrect[q.id] = q.answer;
+  }
+
+  const graded = gradeSubmission(eng, allCorrect, 3000, EXAM_DURATION_SEC);
+  assert.equal(graded.correct, 50);
+  assert.equal(graded.total, 50);
+  assert.equal(graded.percentage, 100);
+  assert.equal(graded.elapsedSec, 600);
+  assert.equal(graded.elapsedFormatted, "10:00");
+
+  // Choice "จ" must be ignored for 4-choice English exam
+  const withInvalid = gradeSubmission(eng, { 1: "จ", 2: eng.questions[1].answer }, 3600, EXAM_DURATION_SEC);
+  assert.equal(withInvalid.correct, 1);
+  assert.equal(withInvalid.answered, 1);
+});
